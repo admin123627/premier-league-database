@@ -3,7 +3,7 @@ CREATE SCHEMA PremierLeague;
 SET search_path TO PremierLeague;
 
 --We create a type for Position as players position can only be one of these
-CREATE TYPE Position AS ENUM (
+CREATE TYPE PlayerPosition AS ENUM (
     'Goalkeeper',
     'Defender',
     'Midfielder',
@@ -24,7 +24,7 @@ CREATE TABLE Player (
     name TEXT NOT NULL,
     dateOfBirth DATE NOT NULL,
     nationality TEXT NOT NULL,
-    position Position NOT NULL
+    position PlayerPosition NOT NULL
 );
 
 --Entity set for Manager
