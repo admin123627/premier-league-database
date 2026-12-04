@@ -10,7 +10,7 @@ DROP VIEW IF EXISTS AwayResults CASCADE;
 CREATE VIEW HomeResults AS
 SELECT homeClubID AS clubID,
        COUNT(*) AS homeGames,
-       COUNT(CASE WHEN homeGoals > awayGoals THEN 1 ELSE 0 END) AS homeWins
+       COUNT(CASE WHEN homeGoals > awayGoals THEN 1 END) AS homeWins
 FROM Match
 GROUP BY homeClubID;
 
