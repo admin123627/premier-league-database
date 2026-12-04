@@ -1,6 +1,8 @@
--- Find players who have appeared in at least 15 matches in every season,
--- played at least 900 mins in each season, and their goals per minutes have not decreased from season to season
--- Give their id, name, position, and average goals per 90 mins over all seasons 
+-- Find forwards who have appeared in at least 15 matches
+-- and played at least 900 minutes in every recorded season,
+-- and whose goals per 90 minutes have strictly increased
+-- from season to season.
+-- Report their ID, name, position, and career goals per 90 minutes.
 
 SET search_path TO PremierLeague;
 
@@ -42,7 +44,7 @@ FROM SeasonPerformance s1
 JOIN SeasonPerformance s2
     ON s1.playerID = s2.playerID
 WHERE s1.startDate < s2.startDate
-  AND s1.goalsPer90 > s2.goalsPer90;
+  AND s1.goalsPer90 >= s2.goalsPer90;
 
 SELECT p.playerID,
        p.name AS playerName,
@@ -55,5 +57,6 @@ WHERE p.playerID NOT IN (
     SELECT playerID
     FROM PerformanceViolations
 )
+AND p.position = 'Forward'
 GROUP BY p.playerID, p.name, p.position
 ORDER BY careerGoalsPer90 DESC;
