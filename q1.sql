@@ -30,6 +30,6 @@ SELECT c.clubID,
        ROUND(100.0 * h.homeWins / h.homeGames, 2) AS homeWinPercentage,
        ROUND(100.0 * a.awayWins / a.awayGames, 2) AS awayWinPercentage
 FROM Club c
-JOIN HomeResults h ON c.clubID = h.clubID
-JOIN AwayResults a ON c.clubID = a.clubID
+LEFT JOIN HomeResults h ON c.clubID = h.clubID
+LEFT JOIN AwayResults a ON c.clubID = a.clubID
 ORDER BY overallWinPercentage DESC;
